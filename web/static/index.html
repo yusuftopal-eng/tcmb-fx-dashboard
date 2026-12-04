@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCMB Döviz Kurları</title>
+<meta name="description" content="TCMB gösterge döviz kurları: güncel kurlar, geçmiş grafik ve çevirici.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><path d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <div>
+      <h1>Döviz Kurları</h1>
+      <p class="muted" id="bulletin">TCMB gösterge kurları yükleniyor…</p>
+    </div>
+    <a class="muted small" href="/api/latest" title="JSON API">API</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="error" id="error" hidden></p>
+
+  <section class="cards" id="cards" aria-label="Öne çıkan kurlar"></section>
+
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head">
+      <h2 id="chart-title">Geçmiş</h2>
+      <div class="controls">
+        <select id="chart-code" aria-label="Para birimi"></select>
+        <select id="chart-side" aria-label="Kur türü">
+          <option value="forexSelling">Döviz satış</option>
+          <option value="forexBuying">Döviz alış</option>
+          <option value="banknoteSelling">Efektif satış</option>
+          <option value="banknoteBuying">Efektif alış</option>
+        </select>
+        <div class="seg" role="group" aria-label="Zaman aralığı">
+          <button data-days="30">1A</button><button data-days="90" class="on">3A</button><button data-days="180">6A</button><button data-days="365">1Y</button>
+        </div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="chart" id="chart" role="img" aria-label="Kur grafiği"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-labelledby="conv-title">
+      <h2 id="conv-title">Çevirici</h2>
+      <form id="convert" class="conv">
+        <label>Tutar<input id="amount" inputmode="decimal" value="100" autocomplete="off"></label>
+        <label>Kaynak<select id="from"></select></label>
+        <button type="button" id="swap" class="icon" aria-label="Para birimlerini değiştir">⇄</button>
+        <label>Hedef<select id="to"></select></label>
+      </form>
+      <p class="result" id="result" aria-live="polite">—</p>
+      <p class="muted small">Döviz satış kuruyla, TL üzerinden hesaplanır.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="about-title">
+      <h2 id="about-title">Hakkında</h2>
+      <p class="muted small">Kurlar Türkiye Cumhuriyet Merkez Bankası’nın her iş günü yaklaşık 15:30’da yayımladığı gösterge niteliğindeki kurlardır. Bankaların uyguladığı kurlar farklıdır. Hafta sonu ve resmî tatillerde bülten yayımlanmaz.</p>
+      <p class="muted small" id="health"></p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="table-title">
+    <div class="panel-head">
+      <h2 id="table-title">Tüm kurlar</h2>
+      <input id="filter" type="search" placeholder="Ara: dolar, EUR, yen…" aria-label="Kur ara">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Para birimi</th><th class="num">Birim</th><th class="num">Döviz alış</th><th class="num">Döviz satış</th><th class="num">Efektif alış</th><th class="num">Efektif satış</th><th class="num">Değişim</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><p class="muted small">Kaynak: TCMB · Gösterge niteliğindedir, yatırım tavsiyesi değildir.</p></footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

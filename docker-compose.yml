@@ -1,0 +1,11 @@
+services:
+  fxd:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - fxd-data:/data
+    restart: unless-stopped
+
+volumes:
+  fxd-data:
